@@ -1,0 +1,11 @@
+# Wat NIET in het Docker-image moet (zie docker-compose.yml: data en .env komen er apart bij)
+.venv/
+venv/
+.git/
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+.env
+*.env
+data/

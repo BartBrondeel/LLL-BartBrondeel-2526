@@ -1,0 +1,24 @@
+# =============================================================================
+# docker-compose.yml – project "energie" in Container Manager op de NAS
+#
+#   Bereikbaar op:  http://192.168.1.170:8012
+#   Gegevens:       ./data  (measurements.csv, historiek_elektriciteit.csv, dashboard.log)
+#                   blijven op de NAS staan, ook als je de container opnieuw bouwt.
+#   Geheimen:       ./.env  (HomeWizard-IP, ENTSO-E-sleutel, EAN) – staat niet in GitHub.
+# =============================================================================
+
+services:
+  energie:
+    build: .
+    image: dot11-energie:latest
+    container_name: dot11-energie
+    restart: unless-stopped
+    ports:
+      - "8012:5000"          # NAS-poort 8012 -> poort 5000 in de container
+    env_file:
+      - .env
+    environment:
+      - TZ=Europe/Brussels
+      - FLASK_DEBUG=False    # nooit debug op de NAS
+    volumes:
+      - ./data:/app/data
